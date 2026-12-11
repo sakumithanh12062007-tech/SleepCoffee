@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Chi tiết sản phẩm - SLEEP COFFEE</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free Website Template" name="keywords">
+    <meta content="Free Website Template" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.min.css" rel="stylesheet">
+
+
+<style>
+    :root { --brand: rgb(157,127,82); --dark: #33211d; }
+    .nav-bar { position: relative; background: var(--dark); }
+    .pd-wrap { padding: 50px 0 20px; }
+    .pd-crumb { font-size: 14px; color: #888; margin-bottom: 28px; }
+    .pd-crumb a { color: var(--brand); }
+    .pd-img { width: 100%; max-height: 460px; object-fit: cover; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+    .pd-cat { display: inline-block; background: var(--brand); color: #fff; font-size: 12px; font-weight: bold; padding: 5px 12px; border-radius: 3px; }
+    .pd-name { font-size: clamp(28px, 4vw, 40px); margin: 14px 0 8px; color: var(--dark); }
+    .pd-price { font-size: 28px; font-weight: bold; color: #b66c00; margin-bottom: 16px; }
+    .pd-desc { color: #666; font-size: 16px; line-height: 1.7; margin-bottom: 26px; }
+    .pd-qty { display: inline-flex; align-items: center; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; margin-right: 14px; }
+    .pd-qty button { width: 40px; height: 44px; border: 0; background: #f4f0ea; font-size: 20px; cursor: pointer; }
+    .pd-qty span { min-width: 46px; text-align: center; font-weight: bold; }
+    .pd-btn { height: 44px; padding: 0 22px; border: 0; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    .pd-btn.add { background: var(--brand); color: #fff; }
+    .pd-btn.buy { background: var(--dark); color: #fff; margin-left: 8px; }
+    .pd-opts { margin-bottom: 22px; }
+    .pd-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pd-opt-label { min-width: 78px; font-weight: bold; color: var(--dark); font-size: 15px; }
+    .pd-chip { min-width: 52px; height: 38px; padding: 0 14px; border: 1px solid #d9cfc0; border-radius: 20px; background: #fff; color: var(--dark); font-weight: bold; font-size: 14px; cursor: pointer; transition: .2s; }
+    .pd-chip:hover { border-color: var(--brand); }
+    .pd-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .pd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; }
+    .rel-title { text-align: center; margin: 60px 0 30px; color: var(--dark); }
+    .rel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .rel-card { display: block; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,.07); transition: .3s; color: inherit; text-decoration: none; }
+    .rel-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.13); color: inherit; text-decoration: none; }
+    .rel-card img { width: 100%; height: 170px; object-fit: cover; }
+    .rel-card div { padding: 14px 16px; }
+    .rel-card h5 { color: var(--dark); margin-bottom: 6px; font-size: 17px; }
+    .rel-card span { color: #b66c00; font-weight: bold; font-size: 14px; }
+    .pd-missing { text-align: center; padding: 80px 0; }
+    @media (max-width: 991px) { .rel-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .rel-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0 nav-bar">
+        <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
+            <a href="index.html" class="navbar-brand px-lg-4 m-0">
+                <h1 class="m-0 display-4 text-uppercase text-white">SLEEP COFFEE</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto p-4">
+                    <a href="index.html" class="nav-item nav-link">Trang chủ</a>
+                    <a href="menu.html" class="nav-item nav-link">Menu</a>
+                    <a href="index.html" class="nav-item nav-link">Đánh giá</a>
+                    <a href="contact.html" class="nav-item nav-link">Liên hệ</a>
+                    <a href="cart.html" class="nav-item nav-link"><i class="fa fa-shopping-cart"></i> Giỏ hàng <span class="cart-count"></span></a>
+                    <a href="login.html" class="nav-item nav-link auth-link">Đăng nhập</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <div class="container pd-wrap">
+        <div id="detail"></div>
+        <div id="related"></div>
+    </div>
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer text-white mt-5 pt-5 px-0 position-relative overlay-top">
+        <div class="row mx-0 pt-5 px-sm-3 px-lg-5 mt-4">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Liên hệ</h4>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>215 Nguyễn Văn Luông P.Bình Phú</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>+012 345 67890</p>
+                <p class="m-0"><i class="fa fa-envelope mr-2"></i>sleepcoffee@example.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">THEO DÕI CHÚNG TÔI</h4>
+                <p></p>
+                <div class="d-flex justify-content-start">
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-twitter"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Giờ mở cửa</h4>
+                <div>
+                    <h6 class="text-white text-uppercase">Thứ Hai - Thứ Sáu</h6>
+                    <p>8.00 Sáng - 8.00 Tối</p>
+                    <h6 class="text-white text-uppercase">Thứ Bảy - Chủ Nhật</h6>
+                    <p>2.00 Chiều - 8.00 Tối</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">BẢN GÓP Ý</h4>
+                <p>Nếu bạn có góp ý gì hãy gửi vào đây</p>
+                <div class="w-100">
+                    <div class="input-group">
+                        <input type="text" class="form-control border-light" style="padding: 25px;" placeholder="Email">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary font-weight-bold px-3">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="mail/jqBootstrapValidation.min.js"></script>
+    <script src="mail/contact.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    
+    <script>
+(function () {
+    var PRODUCTS = [
+        {"id": "cà-phê-trứng", "cat": "Cà Phê", "name": "Cà Phê Trứng", "price": 35000, "img": "images/ca_phe_trung.jpg", "desc": "Lớp kem trứng vàng béo mịn quyện cùng cà phê đậm đà, thơm ngọt khó quên."}, 
+        {"id": "cà-phê-đen", "cat": "Cà Phê", "name": "Cà Phê Đen", "price": 15000, "img": "images/ca_phe_den.jpg", "desc": "Cà phê đen đậm vị, thơm nồng, hậu ngọt thanh, giúp bạn tỉnh táo cả ngày."}, 
+        {"id": "cà-phê-muối", "cat": "Cà Phê", "name": "Cà Phê Muối", "price": 15000, "img": "images/ca_phe_muoi.jpg", "desc": "Cà phê pha cùng chút muối, vị mặn nhẹ làm nổi bật độ đậm đà ngọt hậu."}, 
+        {"id": "cà-phê-sữa", "cat": "Cà Phê", "name": "Cà Phê Sữa", "price": 15000, "img": "images/ca_phe_sua.jpg", "desc": "Cà phê đậm đà hòa quyện sữa đặc ngọt béo, vị quen thuộc dễ uống mỗi ngày."}, {"id": "cà-phê-sữa-dừa", "cat": "Cà Phê", "name": "Cà Phê Sữa Dừa", "price": 35000, "img": "images/ca_phe_sua_dua.jpg", "desc": "Cà phê hòa cùng nước cốt dừa béo ngậy, thơm mát, ngọt dịu và rất dễ uống."}, 
+        {"id": "cappuccino", "cat": "Cà Phê", "name": "Cappuccino", "price": 45000, "img": "images/ca_phe_sua_capuchino.jpg", "desc": "Espresso đậm đà phủ lớp bọt sữa mịn nhẹ, thơm béo, cân bằng vị đắng và ngọt."}, {"id": "cold-brew-chanh", "cat": "Cà Phê", "name": "Cold Brew Chanh", "price": 35000, "img": "images/cold brew.jpg", "desc": "Cà phê ủ lạnh êm dịu, kết hợp chanh chua thanh, sảng khoái và ít đắng."}, 
+        {"id": "cà-phê-kem-muối", "cat": "Cà Phê", "name": "Cà Phê Kem Muối", "price": 35000, "img": "images/ca_phe_kem_muoi.jpg", "desc": "Cà phê đậm vị phủ lớp kem muối béo mịn, mặn nhẹ, hậu ngọt rất cuốn."}, {"id": "trà-dâu", "cat": "Trà", "name": "Trà Dâu", "price": 40000, "img": "images/tra_dau.jpg", "desc": "Trà thơm dịu kết hợp dâu tươi chua ngọt, thanh mát, giải nhiệt ngày hè."}, 
+        {"id": "trà-việt-quất", "cat": "Trà", "name": "Trà Việt Quất", "price": 45000, "img": "images/tra_viet_quat.jpg", "desc": "Trà thanh nhẹ hòa cùng việt quất chua ngọt dịu, hương thơm lôi cuốn, dễ uống."}, {"id": "trà-dưa-hấu", "cat": "Trà", "name": "Trà Dưa Hấu", "price": 30000, "img": "images/tra_dua_hau.jpg", "desc": "Trà mát lạnh cùng dưa hấu ngọt thanh, giải khát tuyệt vời cho ngày nắng nóng."}, 
+        {"id": "trà-dưa-lưới", "cat": "Trà", "name": "Trà Dưa Lưới", "price": 30000, "img": "images/tra_dua_luoi.jpg", "desc": "Trà thơm nhẹ kết hợp dưa lưới ngọt mát, hương vị thanh dịu, tươi mới dễ chịu."}, {"id": "trà-tắc-mãng-cầu", "cat": "Trà", "name": "Trà Tắc Mãng Cầu", "price": 40000, "img": "images/tra_tac_mang_cau.jpg", "desc": "Trà thơm hòa cùng tắc chua nhẹ và mãng cầu ngọt béo, lạ miệng, thanh mát."}, 
+        {"id": "trà-trái-cây-nhiệt-đới", "cat": "Trà", "name": "Trà Trái Cây Nhiệt Đới", "price": 35000, "img": "images/tra_trai_cay_nhiet_doi.jpg", "desc": "Trà kết hợp nhiều loại trái cây nhiệt đới tươi, chua ngọt hài hòa, mát lành."}, {"id": "trà-vải", "cat": "Trà", "name": "Trà Vải", "price": 30000, "img": "images/tra_vai.png", "desc": "Trà thơm thanh nhẹ cùng vải ngọt mọng nước, vị dịu mát, hậu thơm dễ chịu."}, 
+        {"id": "trà-ổi-hồng", "cat": "Trà", "name": "Trà Ổi Hồng", "price": 30000, "img": "images/tra_oi_hong.jpg", "desc": "Trà thơm nhẹ cùng ổi hồng ngọt dịu, hương ổi nhẹ nhàng, thanh mát dễ uống."}, {"id": "nước-ép-dưa-hấu", "cat": "Nước ép", "name": "Nước Ép Dưa Hấu", "price": 30000, "img": "images/nuoc_ep_dua_hau.jpg", "desc": "Nước ép dưa hấu mát lạnh, ngọt thanh, bổ sung nước, giải nhiệt tức thì."}, 
+        {"id": "nước-ép-lựu", "cat": "Nước ép", "name": "Nước Ép Lựu", "price": 35000, "img": "images/nuoc_ep_luu.jpg", "desc": "Nước ép lựu đỏ chua ngọt hài hòa, màu sắc bắt mắt, tươi mát sảng khoái."}, {"id": "nước-ép-thơm", "cat": "Nước ép", "name": "Nước Ép Thơm", "price": 30000, "img": "images/nuoc_ep_thom.jpg", "desc": "Nước ép thơm chua ngọt, hương vị nhiệt đới tươi mát, giúp tỉnh táo, sảng khoái."}, 
+        {"id": "nước-ép-bưởi", "cat": "Nước ép", "name": "Nước Ép Bưởi", "price": 30000, "img": "images/nuoc_ep_buoi.jpg", "desc": "Nước ép bưởi vị chua nhẹ, đắng thanh đặc trưng, tươi mát và rất sảng khoái."}, 
+        {"id": "nước-ép-ổi-hồng", "cat": "Nước ép", "name": "Nước Ép Ổi Hồng", "price": 30000, "img": "images/nuoc-ep-oi-hong.jpg", "desc": "Nước ép ổi hồng thơm ngọt, mịn dịu, vị trái cây đậm đà và dễ uống."}, {"id": "nước-ép-táo", "cat": "Nước ép", "name": "Nước Ép Táo", "price": 25000, "img": "images/nuoc_ep_tao.jpg", "desc": "Nước ép táo ngọt thanh, thơm nhẹ, vị tươi mát dễ uống cho mọi lứa tuổi."}, 
+        {"id": "nước-ép-cần-tây", "cat": "Nước ép", "name": "Nước Ép Cần Tây", "price": 20000, "img": "images/nuoc-ep-can-tay.png", "desc": "Nước ép cần tây thanh mát, vị nhẹ dễ uống, phù hợp người thích thức uống xanh."}, {"id": "nước-ép-cam-cà-rốt", "cat": "Nước ép", "name": "Nước Ép Cam Cà Rốt", "price": 30000, "img": "images/nuoc-ep-cam-mix-ca-rot.png", "desc": "Nước ép cam kết hợp cà rốt ngọt dịu, tươi mát, màu cam rực rỡ, thơm ngon."}, 
+        {"id": "matcha-đá-xay", "cat": "Đá xay", "name": "Matcha Đá Xay", "price": 40000, "img": "images/matcha_da_xay.jpg", "desc": "Bột matcha xanh mát xay cùng đá mịn, béo nhẹ, đắng thanh và rất sảng khoái."}, {"id": "cookies-đá-xay", "cat": "Đá xay", "name": "Cookies Đá Xay", "price": 40000, "img": "images/Cookies_da_xay.jpg", "desc": "Đá xay béo mịn cùng bánh cookies giòn thơm, ngọt ngào, vừa uống vừa nhai thú vị."}, 
+        {"id": "đào-xoài-đá-xay", "cat": "Đá xay", "name": "Đào Xoài Đá Xay", "price": 30000, "img": "images/dao_xoai_da_xay.jpg", "desc": "Đá xay mát lạnh kết hợp đào và xoài chín ngọt thơm, hương vị nhiệt đới."}, {"id": "sữa-chua-đá-xay", "cat": "Đá xay", "name": "Sữa Chua Đá Xay", "price": 20000, "img": "images/sua-chua-da-xay.png", "desc": "Sữa chua xay cùng đá mịn mát, chua nhẹ, béo thanh, giúp giải nhiệt tức thì."}, 
+        {"id": "socola-đá-xay", "cat": "Đá xay", "name": "Socola Đá Xay", "price": 30000, "img": "images/socola-da-xay.jpg", "desc": "Socola đậm vị xay cùng đá mịn, ngọt béo, thơm nồng, hấp dẫn người mê ngọt."}, {"id": "việt-quất-đá-xay", "cat": "Đá xay", "name": "Việt Quất Đá Xay", "price": 30000, "img": "images/viet-quat-da-xay.jpg", "desc": "Việt quất chua ngọt xay cùng đá mịn lạnh, màu tím đẹp mắt, thơm mát dễ uống."}, 
+        {"id": "choco-mint-đá-xay", "cat": "Đá xay", "name": "Choco Mint Đá Xay", "price": 30000, "img": "images/choco-mint-da-xay.jpg", "desc": "Socola ngọt béo kết hợp bạc hà the mát, xay đá mịn, sảng khoái khó cưỡng."}, {"id": "chanh-đá-xay", "cat": "Đá xay", "name": "Chanh Đá Xay", "price": 20000, "img": "images/chanh-da-xay.png", "desc": "Chanh tươi xay cùng đá mịn, chua thanh, mát lạnh, giải khát nhanh ngày nóng."}];
+    var CAT_NOTE = 'Sản phẩm tương tự';
+
+    function money(n) { return n.toLocaleString('vi-VN') + ' VNĐ'; }
+    function url(p) { return 'product.html?id=' + encodeURIComponent(p.id); }
+    function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function img(src, cls, alt) {
+        var i = el('img', cls); i.alt = alt || ''; i.src = src;
+        var tries = ['.jpg', '.png', '.jpeg', '.webp'], n = 0;
+        if (/\.[a-z]{3,4}$/i.test(src)) return i;   // đã có đuôi file
+        i.onerror = function () { if (n < tries.length) i.src = src + tries[n++]; else i.style.visibility = 'hidden'; };
+        i.src = src + tries[n++];
+        return i;
+    }
+
+    var id = new URLSearchParams(location.search).get('id');
+    var p = PRODUCTS.filter(function (x) { return x.id === id; })[0];
+    var box = document.getElementById('detail');
+
+    if (!p) {
+        var m = el('div', 'pd-missing');
+        m.appendChild(el('h2', null, 'Không tìm thấy sản phẩm'));
+        var a = el('a', 'btn btn-primary mt-3', 'Quay lại Menu'); a.href = 'index.html#cars';
+        m.appendChild(a); box.appendChild(m);
+        return;
+    }
+    document.title = p.name + ' - SLEEP COFFEE';
+
+    // breadcrumb
+    var crumb = el('div', 'pd-crumb');
+    [['Trang chủ', 'index.html'], ['Menu', 'index.html#cars']].forEach(function (c) {
+        var a = el('a', null, c[0]); a.href = c[1]; crumb.appendChild(a); crumb.appendChild(document.createTextNode(' / '));
+    });
+    crumb.appendChild(document.createTextNode(p.cat + ' / ' + p.name));
+    box.appendChild(crumb);
+
+    var row = el('div', 'row align-items-center');
+    var c1 = el('div', 'col-md-5 mb-4'); c1.appendChild(img(p.img, 'pd-img', p.name));
+    var c2 = el('div', 'col-md-7 mb-4');
+    c2.appendChild(el('span', 'pd-cat', p.cat));
+    c2.appendChild(el('h1', 'pd-name', p.name));
+    var priceEl = el('div', 'pd-price', money(p.price));
+    c2.appendChild(priceEl);
+
+    // ===== Tuỳ chọn: size, mức đường, mức đá =====
+    var SIZE_ADD = { S: 0, M: 5000, L: 10000 };   // phụ thu theo size (VNĐ), cộng vào giá gốc trong menu (giá gốc = size S)
+    var sel = { size: 'S', sugar: '50%', ice: '50%' };
+
+    function updatePrice() { priceEl.textContent = money(p.price + SIZE_ADD[sel.size]); }
+
+    function optGroup(label, key, values) {
+        var g = el('div', 'pd-opt');
+        g.appendChild(el('span', 'pd-opt-label', label));
+        var chips = [];
+        values.forEach(function (v) {
+            var b = el('button', 'pd-chip' + (sel[key] === v ? ' active' : ''), v);
+            b.type = 'button';
+            b.onclick = function () {
+                sel[key] = v;
+                chips.forEach(function (c) { c.classList.toggle('active', c === b); });
+                if (key === 'size') updatePrice();
+            };
+            chips.push(b); g.appendChild(b);
+        });
+        return g;
+    }
+    var opts = el('div', 'pd-opts');
+    opts.appendChild(optGroup('Size', 'size', ['S', 'M', 'L']));
+    opts.appendChild(optGroup('Mức đường', 'sugar', ['25%', '50%', '75%']));
+    opts.appendChild(optGroup('Mức đá', 'ice', ['25%', '50%', '75%']));
+    c2.appendChild(opts);
+    updatePrice();
+
+    c2.appendChild(el('p', 'pd-desc', p.desc));
+
+    var qty = 1;
+    var actions = el('div', 'pd-actions');
+    var q = el('div', 'pd-qty');
+    var minus = el('button', null, '−'), plus = el('button', null, '+'), num = el('span', null, '1');
+    minus.type = plus.type = 'button';
+    minus.onclick = function () { if (qty > 1) num.textContent = --qty; };
+    plus.onclick = function () { if (qty < 99) num.textContent = ++qty; };
+    q.appendChild(minus); q.appendChild(num); q.appendChild(plus);
+    var add = el('button', 'pd-btn add'); add.type = 'button';
+    add.innerHTML = '<i class="fa fa-shopping-cart"></i> Thêm vào giỏ';
+    var buy = el('button', 'pd-btn buy', 'Mua ngay'); buy.type = 'button';
+    function addN() {
+        // mỗi tổ hợp size/đường/đá là một dòng riêng trong giỏ
+        var item = {
+            id: p.id + '|' + sel.size + '|' + sel.sugar + '|' + sel.ice,
+            name: p.name + ' (Size ' + sel.size + ', ' + sel.sugar + ' đường, ' + sel.ice + ' đá)',
+            price: p.price + SIZE_ADD[sel.size],
+            img: p.img
+        };
+        for (var k = 0; k < qty; k++) SleepCart.add(item);
+        return item;
+    }
+    add.onclick = function () { var it = addN(); SleepCart.toast(it.name); };
+    buy.onclick = function () { addN(); location.href = 'cart.html'; };
+    actions.appendChild(q); actions.appendChild(add); actions.appendChild(buy);
+    c2.appendChild(actions);
+    row.appendChild(c1); row.appendChild(c2); box.appendChild(row);
+
+    // sản phẩm tương tự: cùng danh mục, bỏ sản phẩm hiện tại
+    var same = PRODUCTS.filter(function (x) { return x.cat === p.cat; });
+    var at = same.indexOf(p);
+    var rel = same.slice(at + 1).concat(same.slice(0, at)).slice(0, 4);
+    if (rel.length) {
+        var wrap = document.getElementById('related');
+        wrap.appendChild(el('h2', 'rel-title', CAT_NOTE + ' – ' + p.cat));
+        var grid = el('div', 'rel-grid');
+        rel.forEach(function (r) {
+            var card = el('a', 'rel-card'); card.href = url(r);
+            card.appendChild(img(r.img, null, r.name));
+            var info = el('div');
+            info.appendChild(el('h5', null, r.name));
+            info.appendChild(el('span', null, money(r.price)));
+            card.appendChild(info); grid.appendChild(card);
+        });
+        wrap.appendChild(grid);
+    }
+})();
+    </script>
+
+    <!-- Cart Javascript File -->
+    <script>
+/* SLEEP COFFEE - giỏ hàng. Lưu bằng localStorage + window.name (để vẫn chạy khi mở file trực tiếp bằng file://) */
+(function () {
+    var KEY = 'sleepCoffeeCart', PREFIX = 'SLEEPCART:';
+
+    function read() {
+        var a = null, b = null;
+        try { a = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+        try { if (window.name.indexOf(PREFIX) === 0) b = JSON.parse(window.name.slice(PREFIX.length)); } catch (e) { }
+        var best = (b && (!a || (b.t || 0) > (a.t || 0))) ? b : a;
+        return (best && Array.isArray(best.items)) ? best : { t: 0, items: [] };
+    }
+    function load() { return read().items; }
+    function save(items) {
+        var s = JSON.stringify({ t: Date.now(), items: items });
+        try { localStorage.setItem(KEY, s); } catch (e) { }
+        try { window.name = PREFIX + s; } catch (e) { }
+        updateBadge();
+    }
+    function count() { return load().reduce(function (s, i) { return s + i.qty; }, 0); }
+
+    function add(item) {
+        var cart = load();
+        var found = cart.filter(function (i) { return i.id === item.id; })[0];
+        if (found) {
+            found.qty += 1;
+            if (found.price == null && item.price != null) found.price = item.price;
+        } else {
+            cart.push({ id: item.id, name: item.name, price: item.price, img: item.img, qty: 1 });
+        }
+        save(cart);
+    }
+    function setQty(id, qty) {
+        var cart = load();
+        cart.forEach(function (i) { if (i.id === id) i.qty = qty; });
+        save(cart.filter(function (i) { return i.qty > 0; }));
+    }
+    function remove(id) { save(load().filter(function (i) { return i.id !== id; })); }
+    function clear() { save([]); }
+    function format(n) { return n.toLocaleString('vi-VN') + ' VNĐ'; }
+
+    function updateBadge() {
+        var n = count();
+        document.querySelectorAll('.cart-count').forEach(function (el) {
+            el.textContent = n;
+            el.style.display = n > 0 ? 'inline-block' : 'none';
+        });
+    }
+
+    var style = document.createElement('style');
+    style.textContent =
+        '.cart-count{display:none;min-width:20px;height:20px;line-height:20px;padding:0 6px;margin-left:4px;' +
+        'border-radius:10px;background:rgb(157,127,82);color:#fff;font-size:12px;font-weight:bold;text-align:center}' +
+        '.cart-toast{position:fixed;right:20px;bottom:20px;z-index:9999;background:#33211d;color:#fff;' +
+        'padding:14px 18px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;' +
+        'opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;max-width:320px}' +
+        '.cart-toast.show{opacity:1;transform:none;pointer-events:auto}' +
+        '.cart-toast a{color:#d9b97a;font-weight:bold;margin-left:8px;text-decoration:underline}';
+    document.head.appendChild(style);
+
+    var toastEl, toastTimer;
+    function toast(name) {
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.className = 'cart-toast';
+            document.body.appendChild(toastEl);
+        }
+        toastEl.innerHTML = '';
+        toastEl.appendChild(document.createTextNode('Đã thêm "' + name + '" vào giỏ hàng.'));
+        var link = document.createElement('a');
+        link.href = 'cart.html';
+        link.textContent = 'Xem giỏ hàng';
+        toastEl.appendChild(link);
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
+    }
+
+    window.SleepCart = {
+        load: load, add: add, setQty: setQty, remove: remove, clear: clear,
+        format: format, count: count, toast: toast, updateBadge: updateBadge
+    };
+
+    function slug(s) { return s.toLowerCase().trim().replace(/\s+/g, '-'); }
+    function parsePrice(t) {
+        var d = (t || '').replace(/\D/g, '');
+        return d ? parseInt(d, 10) : null;   // "35.000 VNĐ" -> 35000 ; "Liên hệ báo giá" -> null
+    }
+
+    function bindProducts() {
+        document.querySelectorAll('.car-link').forEach(function (btn) {
+            var card = btn.closest('.car-card');   // mục "Đồ uống nổi bật"
+            if (card) {
+                var cImg = card.querySelector('.car-image img');
+                var cName = card.querySelector('h3');
+                var cPrice = card.querySelector('.car-price');
+                if (!cImg || !cName) return;
+                var cItem = {
+                    id: slug(cName.textContent),
+                    name: cName.textContent.trim(),
+                    price: parsePrice(cPrice ? cPrice.textContent : ''),
+                    img: cImg.getAttribute('src')
+                };
+                btn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    add(cItem);
+                    toast(cItem.name);
+                });
+                return;
+            }
+            var box = btn.closest('.row.align-items-center');
+            if (!box) return;
+            var img = box.querySelector('img');
+            var nameEl = box.querySelector('h3, h5');
+            if (!img || !nameEl) return;
+            var priceEl = box.querySelector('h4, .car-price');
+            var item = {
+                id: slug(nameEl.textContent),
+                name: nameEl.textContent.trim(),
+                price: parsePrice(priceEl ? priceEl.textContent : ''),
+                img: img.getAttribute('src')
+            };
+            function addToCart(e, goToCart) {
+                e.preventDefault();
+                add(item);
+                if (goToCart) { window.location.href = 'cart.html'; } else { toast(item.name); }
+            }
+            [img, nameEl].forEach(function (el) {
+                el.style.cursor = 'pointer';
+                el.addEventListener('click', function (e) { addToCart(e, false); });
+            });
+            btn.addEventListener('click', function (e) { addToCart(e, true); });
+        });
+    }
+
+    function init() { bindProducts(); updateBadge(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
+</script>
+
+    <!-- Auth nav -->
+    <script>
+/* SLEEP COFFEE - hiển thị trạng thái đăng nhập trên thanh menu */
+(function () {
+    var KEY = 'sleepCoffeeSession';
+
+    function current() {
+        var s = null;
+        try { s = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch (e) { }
+        if (!s) return null;
+        try { return JSON.parse(s); } catch (e) { return null; }
+    }
+
+    function logout() {
+        try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) { }
+        render();
+    }
+
+    function shortName(n) {
+        var parts = (n || '').trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function render() {
+        var link = document.querySelector('.auth-link');
+        if (!link) return;
+        var hello = document.querySelector('.auth-hello');
+        var u = current();
+        if (u) {
+            if (!hello) {
+                hello = document.createElement('span');
+                hello.className = 'nav-item nav-link auth-hello';
+                link.parentNode.insertBefore(hello, link);
+            }
+            hello.textContent = 'Xin chào, ' + shortName(u.name);
+            link.textContent = 'Đăng xuất';
+            link.setAttribute('href', '#');
+            link.onclick = function (e) { e.preventDefault(); logout(); };
+        } else {
+            if (hello) hello.parentNode.removeChild(hello);
+            link.textContent = 'Đăng nhập';
+            link.setAttribute('href', 'login.html');
+            link.onclick = null;
+        }
+    }
+
+    window.SleepAuthNav = { current: current, logout: logout, render: render };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+    else render();
+})();
+</script>
+
+
+</html>
+</body>
+
+</html>

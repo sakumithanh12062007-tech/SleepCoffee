@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Thanh toán - SLEEP COFFEE</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free Website Template" name="keywords">
+    <meta content="Free Website Template" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.min.css" rel="stylesheet">
+
+
+
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0 nav-bar">
+        <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
+            <a href="index.html" class="navbar-brand px-lg-4 m-0">
+                <h1 class="m-0 display-4 text-uppercase text-white">SLEEP COFFEE</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto p-4">
+                    <a href="index.html" class="nav-item nav-link">Trang chủ</a>
+                    <a href="menu.html" class="nav-item nav-link">Menu</a>
+                    <a href="testimonial.html" class="nav-item nav-link">Đánh giá</a>
+                    <a href="contact.html" class="nav-item nav-link">Liên hệ</a>
+                    <a href="cart.html" class="nav-item nav-link"><i class="fa fa-shopping-cart"></i> Giỏ hàng <span class="cart-count"></span></a>
+                    <a href="login.html" class="nav-item nav-link auth-link">Đăng nhập</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Page Header -->
+    <div class="container-fluid page-header mb-5 position-relative overlay-bottom" style="background-color:#33211d">
+        <div class="d-flex flex-column align-items-center justify-content-center pt-0 pt-lg-5" style="min-height: 400px">
+            <h1 class="display-4 mb-3 mt-0 mt-lg-5 text-white text-uppercase">Thanh toán</h1>
+            <div class="d-inline-flex mb-lg-5">
+                <p class="m-0 text-white"><a class="text-white" href="index.html">Trang chủ</a></p>
+                <p class="m-0 text-white px-2">/</p>
+                <p class="m-0 text-white"><a class="text-white" href="cart.html">Giỏ hàng</a></p>
+                <p class="m-0 text-white px-2">/</p>
+                <p class="m-0 text-white">Thanh toán</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+
+            <!-- Giỏ trống -->
+            <div id="co-empty" class="text-center py-5" style="display:none">
+                <h3 class="mb-3">Giỏ hàng của bạn đang trống</h3>
+                <a href="index.html#cars" class="btn btn-primary font-weight-bold py-3 px-5">Chọn món</a>
+            </div>
+
+            <!-- Form thanh toán -->
+            <div id="co-form-wrap" class="row" style="display:none">
+                <div class="col-lg-7 mb-5">
+                    <h3 class="mb-4">Thông tin nhận hàng</h3>
+                    <form id="co-form">
+                        <div class="form-group">
+                            <label for="co-name">Họ và tên *</label>
+                            <input type="text" id="co-name" class="form-control p-4" required maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="co-phone">Số điện thoại *</label>
+                            <input type="tel" id="co-phone" class="form-control p-4" required
+                                pattern="(0|\+84)[0-9]{9}" title="Ví dụ: 0901234567" maxlength="12">
+                        </div>
+                        <div class="form-group">
+                            <label for="co-address">Địa chỉ nhận hàng *</label>
+                            <input type="text" id="co-address" class="form-control p-4" required maxlength="200">
+                        </div>
+                        <div class="form-group">
+                            <label for="co-note">Ghi chú</label>
+                            <textarea id="co-note" class="form-control p-3" rows="3" maxlength="300"
+                                placeholder="Ít đường, ít đá, giao giờ nào..."></textarea>
+                        </div>
+
+                        <h3 class="mt-5 mb-3">Phương thức thanh toán</h3>
+                        <div class="custom-control custom-radio mb-2">
+                            <input type="radio" id="pay-cod" name="pay" value="cod" class="custom-control-input" checked>
+                            <label class="custom-control-label" for="pay-cod">Thanh toán tiền mặt khi nhận hàng (COD)</label>
+                        </div>
+                        <div class="custom-control custom-radio mb-3">
+                            <input type="radio" id="pay-bank" name="pay" value="bank" class="custom-control-input">
+                            <label class="custom-control-label" for="pay-bank">Chuyển khoản ngân hàng</label>
+                        </div>
+                        <div id="bank-info" class="border p-3 mb-4" style="display:none"></div>
+
+                        <button type="submit" class="btn btn-primary btn-block font-weight-bold py-3">Đặt hàng</button>
+                    </form>
+                </div>
+
+                <div class="col-lg-5 mb-5">
+                    <h3 class="mb-4">Đơn hàng của bạn</h3>
+                    <div class="border p-4">
+                        <div id="co-items"></div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <h5 class="mb-0">Tổng cộng</h5>
+                            <h5 class="mb-0 text-primary" id="co-total"></h5>
+                        </div>
+                        <small id="co-note-unpriced" class="text-muted mt-2" style="display:none">
+                            * Món "Liên hệ báo giá" chưa tính vào tổng tiền, quán sẽ liên hệ báo giá sau.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Đặt hàng thành công -->
+            <div id="co-success" class="text-center py-5" style="display:none">
+                <h1 class="display-4 text-primary mb-3">Đặt hàng thành công!</h1>
+                <p class="mb-1">Mã đơn hàng của bạn:</p>
+                <h2 class="mb-4" id="ok-code"></h2>
+                <div id="ok-detail" class="mx-auto text-left" style="max-width:560px"></div>
+                <a href="index.html" class="btn btn-primary font-weight-bold py-3 px-5 mt-4">Về trang chủ</a>
+            </div>
+        </div>
+    </div>
+    <!-- Checkout End -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer text-white mt-5 pt-5 px-0 position-relative overlay-top">
+        <div class="row mx-0 pt-5 px-sm-3 px-lg-5 mt-4">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Liên hệ</h4>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>0961300246 – 0964001080</p>
+                <p class="m-0"><i class="fa fa-envelope mr-2"></i>sleepcoffee@example.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">THEO DÕI CHÚNG TÔI</h4>
+                <p></p>
+                <div class="d-flex justify-content-start">
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-twitter"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Giờ mở cửa</h4>
+                <div>
+                    <h6 class="text-white text-uppercase">Thứ Hai - Thứ Sáu</h6>
+                    <p>8.00 Sáng - 8.00 Tối</p>
+                    <h6 class="text-white text-uppercase">Thứ Bảy - Chủ Nhật</h6>
+                    <p>2.00 Chiều - 8.00 Tối</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">BẢN GÓP Ý</h4>
+                <p>Nếu bạn có góp ý gì hãy gửi vào đây</p>
+                <div class="w-100">
+                    <div class="input-group">
+                        <input type="text" class="form-control border-light" style="padding: 25px;" placeholder="Email">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary font-weight-bold px-3">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+/* SLEEP COFFEE - giỏ hàng. Lưu bằng localStorage + window.name (để vẫn chạy khi mở file trực tiếp bằng file://) */
+(function () {
+    var KEY = 'sleepCoffeeCart', PREFIX = 'SLEEPCART:';
+
+    function read() {
+        var a = null, b = null;
+        try { a = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+        try { if (window.name.indexOf(PREFIX) === 0) b = JSON.parse(window.name.slice(PREFIX.length)); } catch (e) { }
+        var best = (b && (!a || (b.t || 0) > (a.t || 0))) ? b : a;
+        return (best && Array.isArray(best.items)) ? best : { t: 0, items: [] };
+    }
+    function load() { return read().items; }
+    function save(items) {
+        var s = JSON.stringify({ t: Date.now(), items: items });
+        try { localStorage.setItem(KEY, s); } catch (e) { }
+        try { window.name = PREFIX + s; } catch (e) { }
+        updateBadge();
+    }
+    function count() { return load().reduce(function (s, i) { return s + i.qty; }, 0); }
+
+    function add(item) {
+        var cart = load();
+        var found = cart.filter(function (i) { return i.id === item.id; })[0];
+        if (found) {
+            found.qty += 1;
+            if (found.price == null && item.price != null) found.price = item.price;
+        } else {
+            cart.push({ id: item.id, name: item.name, price: item.price, img: item.img, qty: 1 });
+        }
+        save(cart);
+    }
+    function setQty(id, qty) {
+        var cart = load();
+        cart.forEach(function (i) { if (i.id === id) i.qty = qty; });
+        save(cart.filter(function (i) { return i.qty > 0; }));
+    }
+    function remove(id) { save(load().filter(function (i) { return i.id !== id; })); }
+    function clear() { save([]); }
+    function format(n) { return n.toLocaleString('vi-VN') + ' VNĐ'; }
+
+    function updateBadge() {
+        var n = count();
+        document.querySelectorAll('.cart-count').forEach(function (el) {
+            el.textContent = n;
+            el.style.display = n > 0 ? 'inline-block' : 'none';
+        });
+    }
+
+    var style = document.createElement('style');
+    style.textContent =
+        '.cart-count{display:none;min-width:20px;height:20px;line-height:20px;padding:0 6px;margin-left:4px;' +
+        'border-radius:10px;background:rgb(157,127,82);color:#fff;font-size:12px;font-weight:bold;text-align:center}' +
+        '.cart-toast{position:fixed;right:20px;bottom:20px;z-index:9999;background:#33211d;color:#fff;' +
+        'padding:14px 18px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;' +
+        'opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;max-width:320px}' +
+        '.cart-toast.show{opacity:1;transform:none;pointer-events:auto}' +
+        '.cart-toast a{color:#d9b97a;font-weight:bold;margin-left:8px;text-decoration:underline}';
+    document.head.appendChild(style);
+
+    var toastEl, toastTimer;
+    function toast(name) {
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.className = 'cart-toast';
+            document.body.appendChild(toastEl);
+        }
+        toastEl.innerHTML = '';
+        toastEl.appendChild(document.createTextNode('Đã thêm "' + name + '" vào giỏ hàng.'));
+        var link = document.createElement('a');
+        link.href = 'cart.html';
+        link.textContent = 'Xem giỏ hàng';
+        toastEl.appendChild(link);
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
+    }
+
+    window.SleepCart = {
+        load: load, add: add, setQty: setQty, remove: remove, clear: clear,
+        format: format, count: count, toast: toast, updateBadge: updateBadge
+    };
+
+    function slug(s) { return s.toLowerCase().trim().replace(/\s+/g, '-'); }
+    function parsePrice(t) {
+        var d = (t || '').replace(/\D/g, '');
+        return d ? parseInt(d, 10) : null;   // "35.000 VNĐ" -> 35000 ; "Liên hệ báo giá" -> null
+    }
+
+    function bindProducts() {
+        document.querySelectorAll('.car-link').forEach(function (btn) {
+            if (btn.closest('.car-card')) return;   // mục "Đồ uống nổi bật": không thêm vào giỏ
+            var box = btn.closest('.row.align-items-center');
+            if (!box) return;
+            var img = box.querySelector('img');
+            var nameEl = box.querySelector('h3, h5');
+            if (!img || !nameEl) return;
+            var priceEl = box.querySelector('h4, .car-price');
+            var item = {
+                id: slug(nameEl.textContent),
+                name: nameEl.textContent.trim(),
+                price: parsePrice(priceEl ? priceEl.textContent : ''),
+                img: img.getAttribute('src')
+            };
+            function addToCart(e, goToCart) {
+                e.preventDefault();
+                add(item);
+                if (goToCart) { window.location.href = 'cart.html'; } else { toast(item.name); }
+            }
+            [img, nameEl].forEach(function (el) {
+                el.style.cursor = 'pointer';
+                el.addEventListener('click', function (e) { addToCart(e, false); });
+            });
+            btn.addEventListener('click', function (e) { addToCart(e, true); });
+        });
+    }
+
+    function init() { bindProducts(); updateBadge(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
+</script>
+
+    <script>
+        (function () {
+            /* ====== SỬA THÔNG TIN NGÂN HÀNG CỦA QUÁN TẠI ĐÂY ====== */
+            var BANK = {
+                bank: 'TÊN NGÂN HÀNG',
+                number: 'SỐ TÀI KHOẢN',
+                holder: 'TÊN CHỦ TÀI KHOẢN'
+            };
+            /* ====================================================== */
+
+            var ORDERS_KEY = 'sleepCoffeeOrders';
+            var cart = SleepCart.load();
+            var total = 0, hasUnpriced = false;
+
+            function esc(s) {
+                return String(s).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            }
+            function show(id) {
+                ['co-empty', 'co-form-wrap', 'co-success'].forEach(function (x) {
+                    document.getElementById(x).style.display = (x === id) ? (x === 'co-form-wrap' ? 'flex' : 'block') : 'none';
+                });
+            }
+            function lineHtml(i) {
+                var sub = i.price != null ? SleepCart.format(i.price * i.qty) : 'Liên hệ báo giá';
+                return '<div class="d-flex justify-content-between mb-2">' +
+                    '<span>' + esc(i.name) + ' &times; ' + i.qty + '</span><span>' + sub + '</span></div>';
+            }
+
+            cart.forEach(function (i) {
+                if (i.price != null) total += i.price * i.qty; else hasUnpriced = true;
+            });
+
+            if (!cart.length) { show('co-empty'); return; }
+
+            document.getElementById('co-items').innerHTML = cart.map(lineHtml).join('');
+            document.getElementById('co-total').textContent = SleepCart.format(total);
+            document.getElementById('co-note-unpriced').style.display = hasUnpriced ? 'block' : 'none';
+            show('co-form-wrap');
+
+            /* Thông tin chuyển khoản */
+            var bankBox = document.getElementById('bank-info');
+            bankBox.innerHTML =
+                '<p class="mb-1">Ngân hàng: <strong>' + esc(BANK.bank) + '</strong></p>' +
+                '<p class="mb-1">Số tài khoản: <strong>' + esc(BANK.number) + '</strong></p>' +
+                '<p class="mb-1">Chủ tài khoản: <strong>' + esc(BANK.holder) + '</strong></p>' +
+                '<p class="mb-0 text-muted">Nội dung chuyển khoản: mã đơn hàng (hiện sau khi bạn bấm Đặt hàng).</p>';
+            document.querySelectorAll('input[name=pay]').forEach(function (r) {
+                r.addEventListener('change', function () {
+                    bankBox.style.display = document.getElementById('pay-bank').checked ? 'block' : 'none';
+                });
+            });
+
+            function makeCode() {
+                return 'SC' + Date.now().toString(36).toUpperCase().slice(-6);
+            }
+
+            document.getElementById('co-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var method = document.getElementById('pay-bank').checked ? 'bank' : 'cod';
+                var order = {
+                    code: makeCode(),
+                    time: new Date().toISOString(),
+                    customer: {
+                        name: document.getElementById('co-name').value.trim(),
+                        phone: document.getElementById('co-phone').value.trim(),
+                        address: document.getElementById('co-address').value.trim(),
+                        note: document.getElementById('co-note').value.trim()
+                    },
+                    method: method,
+                    items: cart,
+                    total: total,
+                    hasUnpriced: hasUnpriced
+                };
+
+                try {
+                    var orders = JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
+                    orders.push(order);
+                    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+                } catch (err) { }
+
+                SleepCart.clear();
+
+                document.getElementById('ok-code').textContent = order.code;
+                var d = '<div class="border p-4">' + cart.map(lineHtml).join('') +
+                    '<hr><div class="d-flex justify-content-between"><strong>Tổng cộng</strong><strong>' +
+                    SleepCart.format(total) + '</strong></div></div>' +
+                    '<p class="mt-4 mb-1"><strong>Người nhận:</strong> ' + esc(order.customer.name) + ' - ' + esc(order.customer.phone) + '</p>' +
+                    '<p class="mb-1"><strong>Địa chỉ:</strong> ' + esc(order.customer.address) + '</p>' +
+                    (order.customer.note ? '<p class="mb-1"><strong>Ghi chú:</strong> ' + esc(order.customer.note) + '</p>' : '') +
+                    '<p class="mb-1"><strong>Thanh toán:</strong> ' +
+                    (method === 'bank' ? 'Chuyển khoản ngân hàng' : 'Tiền mặt khi nhận hàng (COD)') + '</p>';
+                if (method === 'bank') {
+                    d += '<div class="border p-3 mt-3">' +
+                        '<p class="mb-1">Vui lòng chuyển khoản tới: <strong>' + esc(BANK.bank) + '</strong></p>' +
+                        '<p class="mb-1">Số tài khoản: <strong>' + esc(BANK.number) + '</strong> (' + esc(BANK.holder) + ')</p>' +
+                        '<p class="mb-0">Nội dung: <strong>' + order.code + '</strong></p></div>';
+                }
+                if (hasUnpriced) {
+                    d += '<p class="text-muted mt-3 mb-0">Quán sẽ liên hệ báo giá các món "Liên hệ báo giá" qua số điện thoại của bạn.</p>';
+                }
+                document.getElementById('ok-detail').innerHTML = d;
+                show('co-success');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+    </script>
+
+    <!-- Auth nav -->
+    <script>
+/* SLEEP COFFEE - hiển thị trạng thái đăng nhập trên thanh menu */
+(function () {
+    var KEY = 'sleepCoffeeSession';
+
+    function current() {
+        var s = null;
+        try { s = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch (e) { }
+        if (!s) return null;
+        try { return JSON.parse(s); } catch (e) { return null; }
+    }
+
+    function logout() {
+        try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) { }
+        render();
+    }
+
+    function shortName(n) {
+        var parts = (n || '').trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function render() {
+        var link = document.querySelector('.auth-link');
+        if (!link) return;
+        var hello = document.querySelector('.auth-hello');
+        var u = current();
+        if (u) {
+            if (!hello) {
+                hello = document.createElement('span');
+                hello.className = 'nav-item nav-link auth-hello';
+                link.parentNode.insertBefore(hello, link);
+            }
+            hello.textContent = 'Xin chào, ' + shortName(u.name);
+            link.textContent = 'Đăng xuất';
+            link.setAttribute('href', '#');
+            link.onclick = function (e) { e.preventDefault(); logout(); };
+        } else {
+            if (hello) hello.parentNode.removeChild(hello);
+            link.textContent = 'Đăng nhập';
+            link.setAttribute('href', 'login.html');
+            link.onclick = null;
+        }
+    }
+
+    window.SleepAuthNav = { current: current, logout: logout, render: render };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+    else render();
+})();
+</script>
+</body>
+
+</html>

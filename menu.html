@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>KOPPEE - Coffee Shop HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free Website Template" name="keywords">
+    <meta content="Free Website Template" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/style.min.css" rel="stylesheet">
+
+    <style>
+        /* Nút Mua ngay - giống trang chủ */
+        .car-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #eeeeee;
+            padding-top: 16px;
+        }
+
+        .car-price {
+            color: #b66c00;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .car-link {
+            background-color: rgb(157, 127, 82);
+            color: var(--white);
+            padding: 9px 13px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .car-link:hover {
+            background-color: rgb(157, 127, 82);
+            color: var(--dark);
+        }
+
+        /* Rung nhẹ khi hover vào hình (0.25s) */
+        .row.align-items-center img.rounded-circle:hover {
+            animation: shake 0.25s ease-in-out 1;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0) rotate(0);
+            }
+
+            20% {
+                transform: translateX(-2px) rotate(-1deg);
+            }
+
+            40% {
+                transform: translateX(2px) rotate(1deg);
+            }
+
+            60% {
+                transform: translateX(-1px) rotate(-0.5deg);
+            }
+
+            80% {
+                transform: translateX(1px) rotate(0.5deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .row.align-items-center img.rounded-circle:hover {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Start -->
+    <div class="container-fluid p-0 nav-bar">
+        <nav class="navbar navbar-expand-lg bg-none navbar-dark py-3">
+            <a href="index.html" class="navbar-brand px-lg-4 m-0">
+                <h1 class="m-0 display-4 text-uppercase text-white">SLEEP COFFEE</h1>
+            </a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav ml-auto p-4">
+                    <a href="index.html" class="nav-item nav-link">Trang chủ</a>
+                    <a href="menu.html" class="nav-item nav-link active">Menu</a>
+                    <a href="testimonial.html" class="nav-item nav-link">Đánh giá</a>
+                    <a href="contact.html" class="nav-item nav-link">Liên hệ</a>
+                    <a href="cart.html" class="nav-item nav-link"><i class="fa fa-shopping-cart"></i> Giỏ hàng <span class="cart-count"></span></a>
+                    <a href="login.html" class="nav-item nav-link auth-link">Đăng nhập</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 position-relative overlay-bottom">
+        <div class="d-flex flex-column align-items-center justify-content-center pt-0 pt-lg-5" style="min-height: 400px">
+            <h1 class="display-4 mb-3 mt-0 mt-lg-5 text-white text-uppercase">Menu</h1>
+            <div class="d-inline-flex mb-lg-5">
+                <p class="m-0 text-white"><a class="text-white" href="">Trang chủ</a></p>
+                <p class="m-0 text-white px-2">/</p>
+                <p class="m-0 text-white">Menu</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Menu Start -->
+    <div class="container-fluid pt-5">
+        <div class="container">
+            <div class="section-title">
+                <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Menu & Giá</h4>
+                <h1 class="display-4">SLEEP COFFEE</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <h1 class="mb-5">Cà Phê</h1>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/ca_phe_trung.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cà Phê Trứng</h5>
+                            <h4>35.000 VNĐ</h4>
+                            <p class="m-0">Lớp kem trứng vàng béo mịn quyện cùng cà phê đậm đà, thơm ngọt khó quên.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/ca_phe_den.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cà Phê Đen</h5>
+                            <h4>15.000 VNĐ</h4>
+                            <p class="m-0">Cà phê đen đậm vị, thơm nồng, hậu ngọt thanh, giúp bạn tỉnh táo cả ngày.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/ca_phe_muoi.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cà Phê Muối</h5>
+                            <h4>15.000 VNĐ</h4>
+                            <p class="m-0">Cà phê pha cùng chút muối, vị mặn nhẹ làm nổi bật độ đậm đà ngọt hậu.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/ca_phe_sua.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cà Phê Sữa</h5>
+                            <h4>15.000 VNĐ</h4>
+                            <p class="m-0">Cà phê đậm đà hòa quyện sữa đặc ngọt béo, vị quen thuộc dễ uống mỗi ngày.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/ca_phe_sua_dua.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cà Phê Sữa Dừa</h5>
+                            <h4>35.000 VNĐ</h4>
+                            <p class="m-0">Cà phê hòa cùng nước cốt dừa béo ngậy, thơm mát, ngọt dịu và rất dễ uống.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/ca_phe_sua_capuchino.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cappuccino</h5>
+                            <h4>45.000 VNĐ</h4>
+                            <p class="m-0">Espresso đậm đà phủ lớp bọt sữa mịn nhẹ, thơm béo, cân bằng vị đắng và ngọt.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/cold brew.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cold Brew Chanh</h5>
+                            <h4>35.000 VNĐ</h4>
+                            <p class="m-0">Cà phê ủ lạnh êm dịu, kết hợp chanh chua thanh, sảng khoái và ít đắng.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/ca_phe_kem_muoi.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cà Phê Kem Muối</h5>
+                            <h4>35.000 VNĐ</h4>
+                            <p class="m-0">Cà phê đậm vị phủ lớp kem muối béo mịn, mặn nhẹ, hậu ngọt rất cuốn.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h1 class="mb-5">Trà</h1>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_dau.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Dâu</h5>
+                            <h4>40.000 VNĐ</h4>
+                            <p class="m-0">Trà thơm dịu kết hợp dâu tươi chua ngọt, thanh mát, giải nhiệt ngày hè.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_viet_quat.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Việt Quất</h5>
+                            <h4>45.000 VNĐ</h4>
+                            <p class="m-0">Trà thanh nhẹ hòa cùng việt quất chua ngọt dịu, hương thơm lôi cuốn, dễ uống.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_dua_hau.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Dưa Hấu</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Trà mát lạnh cùng dưa hấu ngọt thanh, giải khát tuyệt vời cho ngày nắng nóng.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_dua_luoi.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Dưa Lưới</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Trà thơm nhẹ kết hợp dưa lưới ngọt mát, hương vị thanh dịu, tươi mới dễ chịu.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_tac_mang_cau.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Tắc Mãng Cầu</h5>
+                            <h4>40.000 VNĐ</h4>
+                            <p class="m-0">Trà thơm hòa cùng tắc chua nhẹ và mãng cầu ngọt béo, lạ miệng, thanh mát.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_trai_cay_nhiet_doi.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Trái Cây Nhiệt Đới</h5>
+                            <h4>35.000 VNĐ</h4>
+                            <p class="m-0">Trà kết hợp nhiều loại trái cây nhiệt đới tươi, chua ngọt hài hòa, mát lành.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_vai.png" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Vải</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Trà thơm thanh nhẹ cùng vải ngọt mọng nước, vị dịu mát, hậu thơm dễ chịu.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/tra_oi_hong.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Trà Ổi Hồng</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Trà thơm nhẹ cùng ổi hồng ngọt dịu, hương ổi nhẹ nhàng, thanh mát dễ uống.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <h1 class="mb-5">Nước ép</h1>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc_ep_dua_hau.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Dưa Hấu</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Nước ép dưa hấu mát lạnh, ngọt thanh, bổ sung nước, giải nhiệt tức thì.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc_ep_luu.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Lựu</h5>
+                            <h4>35.000 VNĐ</h4>
+                            <p class="m-0">Nước ép lựu đỏ chua ngọt hài hòa, màu sắc bắt mắt, tươi mát sảng khoái.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc_ep_thom.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Thơm</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Nước ép thơm chua ngọt, hương vị nhiệt đới tươi mát, giúp tỉnh táo, sảng khoái.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc_ep_buoi.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Bưởi</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Nước ép bưởi vị chua nhẹ, đắng thanh đặc trưng, tươi mát và rất sảng khoái.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc-ep-oi-hong.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Ổi Hồng</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Nước ép ổi hồng thơm ngọt, mịn dịu, vị trái cây đậm đà và dễ uống.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc_ep_tao.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Táo</h5>
+                            <h4>25.000 VNĐ</h4>
+                            <p class="m-0">Nước ép táo ngọt thanh, thơm nhẹ, vị tươi mát dễ uống cho mọi lứa tuổi.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc-ep-can-tay.png" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Cần Tây</h5>
+                            <h4>20.000 VNĐ</h4>
+                            <p class="m-0">Nước ép cần tây thanh mát, vị nhẹ dễ uống, phù hợp người thích thức uống xanh.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/nuoc-ep-cam-mix-ca-rot.png" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Nước Ép Cam Cà Rốt</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Nước ép cam kết hợp cà rốt ngọt dịu, tươi mát, màu cam rực rỡ, thơm ngon.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-6">
+                    <h1 class="mb-5">Đá xay</h1>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/matcha_da_xay.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Matcha Đá Xay</h5>
+                            <h4>40.000 VNĐ</h4>
+                            <p class="m-0">Bột matcha xanh mát xay cùng đá mịn, béo nhẹ, đắng thanh và rất sảng khoái.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/Cookies_da_xay.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Cookies Đá Xay</h5>
+                            <h4>40.000 VNĐ</h4>
+                            <p class="m-0">Đá xay béo mịn cùng bánh cookies giòn thơm, ngọt ngào, vừa uống vừa nhai thú vị.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/dao_xoai_da_xay.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Đào Xoài Đá Xay</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Đá xay mát lạnh kết hợp đào và xoài chín ngọt thơm, hương vị nhiệt đới.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/sua-chua-da-xay.png" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Sữa Chua Đá Xay</h5>
+                            <h4>20.000 VNĐ</h4>
+                            <p class="m-0">Sữa chua xay cùng đá mịn mát, chua nhẹ, béo thanh, giúp giải nhiệt tức thì.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/socola-da-xay.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Socola Đá Xay</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Socola đậm vị xay cùng đá mịn, ngọt béo, thơm nồng, hấp dẫn người mê ngọt.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/viet-quat-da-xay.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Việt Quất Đá Xay</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Việt quất chua ngọt xay cùng đá mịn lạnh, màu tím đẹp mắt, thơm mát dễ uống.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/choco-mint-da-xay.jpg" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Choco Mint Đá Xay</h5>
+                            <h4>30.000 VNĐ</h4>
+                            <p class="m-0">Socola ngọt béo kết hợp bạc hà the mát, xay đá mịn, sảng khoái khó cưỡng.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-center mb-5">
+                        <div class="col-4 col-sm-3">
+                            <img class="w-100 rounded-circle mb-3 mb-sm-0" src="images/chanh-da-xay.png" alt="">
+                        </div>
+                        <div class="col-8 col-sm-9">
+                            <h5>Chanh Đá Xay</h5>
+                            <h4>20.000 VNĐ</h4>
+                            <p class="m-0">Chanh tươi xay cùng đá mịn, chua thanh, mát lạnh, giải khát nhanh ngày nóng.</p>
+                            <div class="car-bottom">
+                                <span class="car-price"></span>
+                                <a href="cart.html" class="car-link">
+                                    Mua ngay
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+            </div>
+        </div>
+    </div>
+    <!-- Menu End -->
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid footer text-white mt-5 pt-5 px-0 position-relative overlay-top">
+        <div class="row mx-0 pt-5 px-sm-3 px-lg-5 mt-4">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Liên hệ</h4>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>215 Nguyễn Văn Luông, Phường Bình Phú, TP. Hồ Chí Minh</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>0961300246 – 0964001080</p>
+                <p class="m-0"><i class="fa fa-envelope mr-2"></i>sleepcoffee@example.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">THEO DÕI CHÚNG TÔI</h4>
+                <p></p>
+                <div class="d-flex justify-content-start">
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-twitter"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square mr-2" href="#"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-lg btn-outline-light btn-lg-square" href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">Giờ mở cửa</h4>
+                <div>
+                    <h6 class="text-white text-uppercase">Thứ Hai - Thứ Sáu</h6>
+                    <p>8.00 Sáng - 8.00 Tối</p>
+                    <h6 class="text-white text-uppercase">Thứ Bảy - Chủ Nhật</h6>
+                    <p>2.00 Chiều - 8.00 Tối</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h4 class="text-white text-uppercase mb-4" style="letter-spacing: 3px;">BẢN GÓP Ý</h4>
+                <p>Nếu bạn có góp ý gì hãy gửi vào đây</p>
+                <div class="w-100">
+                    <div class="input-group">
+                        <input type="text" class="form-control border-light" style="padding: 25px;" placeholder="Email">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary font-weight-bold px-3">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="mail/jqBootstrapValidation.min.js"></script>
+    <script src="mail/contact.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <!-- Cart Javascript -->
+    <script>
+/* SLEEP COFFEE - giỏ hàng. Lưu bằng localStorage + window.name (để vẫn chạy khi mở file trực tiếp bằng file://) */
+(function () {
+    var KEY = 'sleepCoffeeCart', PREFIX = 'SLEEPCART:';
+
+    function read() {
+        var a = null, b = null;
+        try { a = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+        try { if (window.name.indexOf(PREFIX) === 0) b = JSON.parse(window.name.slice(PREFIX.length)); } catch (e) { }
+        var best = (b && (!a || (b.t || 0) > (a.t || 0))) ? b : a;
+        return (best && Array.isArray(best.items)) ? best : { t: 0, items: [] };
+    }
+    function load() { return read().items; }
+    function save(items) {
+        var s = JSON.stringify({ t: Date.now(), items: items });
+        try { localStorage.setItem(KEY, s); } catch (e) { }
+        try { window.name = PREFIX + s; } catch (e) { }
+        updateBadge();
+    }
+    function count() { return load().reduce(function (s, i) { return s + i.qty; }, 0); }
+
+    function add(item) {
+        var cart = load();
+        var found = cart.filter(function (i) { return i.id === item.id; })[0];
+        if (found) {
+            found.qty += 1;
+            if (found.price == null && item.price != null) found.price = item.price;
+        } else {
+            cart.push({ id: item.id, name: item.name, price: item.price, img: item.img, qty: 1 });
+        }
+        save(cart);
+    }
+    function setQty(id, qty) {
+        var cart = load();
+        cart.forEach(function (i) { if (i.id === id) i.qty = qty; });
+        save(cart.filter(function (i) { return i.qty > 0; }));
+    }
+    function remove(id) { save(load().filter(function (i) { return i.id !== id; })); }
+    function clear() { save([]); }
+    function format(n) { return n.toLocaleString('vi-VN') + ' VNĐ'; }
+
+    function updateBadge() {
+        var n = count();
+        document.querySelectorAll('.cart-count').forEach(function (el) {
+            el.textContent = n;
+            el.style.display = n > 0 ? 'inline-block' : 'none';
+        });
+    }
+
+    var style = document.createElement('style');
+    style.textContent =
+        '.cart-count{display:none;min-width:20px;height:20px;line-height:20px;padding:0 6px;margin-left:4px;' +
+        'border-radius:10px;background:rgb(157,127,82);color:#fff;font-size:12px;font-weight:bold;text-align:center}' +
+        '.cart-toast{position:fixed;right:20px;bottom:20px;z-index:9999;background:#33211d;color:#fff;' +
+        'padding:14px 18px;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;' +
+        'opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;max-width:320px}' +
+        '.cart-toast.show{opacity:1;transform:none;pointer-events:auto}' +
+        '.cart-toast a{color:#d9b97a;font-weight:bold;margin-left:8px;text-decoration:underline}' +
+        '.pd-link{cursor:pointer;transition:.2s}' +
+        'h3.pd-link:hover,h5.pd-link:hover{color:rgb(157,127,82)}' +
+        'img.pd-link:hover{opacity:.85}' +
+        '.car-actions{justify-content:flex-end!important}' +
+        '.car-add{background:transparent!important;color:rgb(157,127,82)!important;border:1px solid rgb(157,127,82);margin-right:8px;cursor:pointer}' +
+        '.car-add:hover{background:rgb(157,127,82)!important;color:#fff!important}';
+    document.head.appendChild(style);
+
+    var toastEl, toastTimer;
+    function toast(name) {
+        if (!toastEl) {
+            toastEl = document.createElement('div');
+            toastEl.className = 'cart-toast';
+            document.body.appendChild(toastEl);
+        }
+        toastEl.innerHTML = '';
+        toastEl.appendChild(document.createTextNode('Đã thêm "' + name + '" vào giỏ hàng.'));
+        var link = document.createElement('a');
+        link.href = 'cart.html';
+        link.textContent = 'Xem giỏ hàng';
+        toastEl.appendChild(link);
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
+    }
+
+    window.SleepCart = {
+        load: load, add: add, setQty: setQty, remove: remove, clear: clear,
+        format: format, count: count, toast: toast, updateBadge: updateBadge
+    };
+
+    function slug(s) { return s.toLowerCase().trim().replace(/\s+/g, '-'); }
+    function parsePrice(t) {
+        var d = (t || '').replace(/\D/g, '');
+        return d ? parseInt(d, 10) : null;   // "35.000 VNĐ" -> 35000 ; "Liên hệ báo giá" -> null
+    }
+
+    function detailUrl(id) { return 'product.html?id=' + encodeURIComponent(id); }
+
+    function bindProducts() {
+        document.querySelectorAll('.car-link').forEach(function (btn) {
+            if (btn.closest('.car-card')) return;   
+            var box = btn.closest('.row.align-items-center');
+            if (!box) return;
+            var img = box.querySelector('img');
+            var nameEl = box.querySelector('h3, h5');
+            if (!img || !nameEl) return;
+            var priceEl = box.querySelector('h4, .car-price');
+            var item = {
+                id: slug(nameEl.textContent),
+                name: nameEl.textContent.trim(),
+                price: parsePrice(priceEl ? priceEl.textContent : ''),
+                img: img.getAttribute('src')
+            };
+            function addToCart(e, goToCart) {
+                e.preventDefault();
+                add(item);
+                if (goToCart) { window.location.href = 'cart.html'; } else { toast(item.name); }
+            }
+            [img, nameEl].forEach(function (el) {
+                el.classList.add('pd-link'); el.title = 'Xem chi tiết';
+                el.addEventListener('click', function () { window.location.href = detailUrl(item.id); });
+            });
+            var addBtn = document.createElement('a');
+          
+            addBtn.addEventListener('click', function (e) { addToCart(e, false); });
+            btn.parentNode.classList.add('car-actions');
+            btn.parentNode.insertBefore(addBtn, btn);
+            btn.addEventListener('click', function (e) { addToCart(e, true); });
+        });
+    }
+
+    function init() { bindProducts(); updateBadge(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
+</script>
+
+    <!-- Auth nav -->
+    <script>
+/* SLEEP COFFEE - hiển thị trạng thái đăng nhập trên thanh menu */
+(function () {
+    var KEY = 'sleepCoffeeSession';
+
+    function current() {
+        var s = null;
+        try { s = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); } catch (e) { }
+        if (!s) return null;
+        try { return JSON.parse(s); } catch (e) { return null; }
+    }
+
+    function logout() {
+        try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) { }
+        render();
+    }
+
+    function shortName(n) {
+        var parts = (n || '').trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function render() {
+        var link = document.querySelector('.auth-link');
+        if (!link) return;
+        var hello = document.querySelector('.auth-hello');
+        var u = current();
+        if (u) {
+            if (!hello) {
+                hello = document.createElement('span');
+                hello.className = 'nav-item nav-link auth-hello';
+                link.parentNode.insertBefore(hello, link);
+            }
+            hello.textContent = 'Xin chào, ' + shortName(u.name);
+            link.textContent = 'Đăng xuất';
+            link.setAttribute('href', '#');
+            link.onclick = function (e) { e.preventDefault(); logout(); };
+        } else {
+            if (hello) hello.parentNode.removeChild(hello);
+            link.textContent = 'Đăng nhập';
+            link.setAttribute('href', 'login.html');
+            link.onclick = null;
+        }
+    }
+
+    window.SleepAuthNav = { current: current, logout: logout, render: render };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+    else render();
+})();
+</script>
+</body>
+
+</html>
